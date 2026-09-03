@@ -5,7 +5,7 @@ namespace Expendedoras_2027_I
     internal abstract class Expendedora
     {
         private string marca;
-        internal byte temperatura;
+        protected byte temperatura;
         private float precio;
 
         public virtual byte Temperatura { 
