@@ -2,31 +2,87 @@
 
 namespace Expendedoras_2027_I
 {
-    internal class Expendedora
+    internal abstract class Expendedora
     {
         private string marca;
         private byte temperatura;
         private float precio;
 
+        public byte Temperatura { 
+            get => temperatura;
+            set
+            {
+                if( value < 11 || value > 20   )
+                {
+
+                    temperatura = 11;
+                }
+                else
+                {
+                    temperatura = value;
+                }
+                
+            }
+        }
+
         internal Expendedora()
         {
             marca = "AMS";
-            temperatura = 11;
+            Temperatura = 11;
             Console.WriteLine($"Marca:{marca}");
             LimpiarPantalla();
             Console.WriteLine("¡Bienvenido a la expendedora!");
             LimpiarPantalla();
-            Console.WriteLine($"Temperatura:{temperatura} ºC");
+            /*Console.WriteLine($"Temperatura:{Temperatura} ºC");
             LimpiarPantalla();
             string codigo =  MostrarProductos();
             MostrarPrecio(codigo );
+            */
+        }
+
+        internal Expendedora(bool mantenimiento)
+        {
+            if (mantenimiento)
+            {
+                Console.WriteLine("Equipo en Modo Mantenimiento");
+                Console.WriteLine($"Temperatura {Temperatura} [ºC] ");
+                LimpiarPantalla();
+                /*  try
+                  {
+                      Console.WriteLine("Ingrese la nueva temperatura de la expendedora:");
+                      Temperatura = byte.Parse(Console.ReadLine());
+                      Console.WriteLine($"La temperatura de la expendedora ahora es: {Temperatura} [ºC]");
+                  }
+                  catch (Exception)
+                  {
+                      Console.WriteLine("Error: Ingrese un valor numérico válido para la temperatura.");
+                  }*/
+                Console.WriteLine("Ingrese la nueva temperatura de la expendedora:");
+                string entrada = Console.ReadLine();
+
+                if (byte.TryParse(entrada, out byte nuevaTemperatura))
+                {
+                    Temperatura = nuevaTemperatura;
+                    Console.WriteLine($"La temperatura de la expendedora ahora es: {Temperatura} [ºC]");
+                }
+                else
+                {
+                    Console.WriteLine("Error: Ingrese un valor numérico válido para la temperatura.");
+                }
+
+
+            }
+            else
+            {
+                Console.WriteLine("Modo Mantenimiento desactivado");
+            }
 
         }
        
 
         public void LimpiarPantalla()
         {
-            Thread.Sleep(2000);
+            Thread.Sleep(4000);
             Console.Clear();
         }
 
